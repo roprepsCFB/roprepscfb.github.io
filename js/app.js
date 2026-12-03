@@ -17,6 +17,11 @@
     return (m[2] || "index") + ".html" + (m[3] || "");
   };
   const go = (href) => { location.href = toFile(href); };
+  // Arrived via an old ".html" link or bookmark? Tidy the address bar (no reload).
+  if (!LOCAL && /\.html$/.test(location.pathname)) {
+    const clean = location.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+    history.replaceState(null, "", clean + location.search + location.hash);
+  }
   if (LOCAL) document.addEventListener("click", (e) => {
     const a = e.target.closest("a[href]");
     if (!a || a.target === "_blank") return;
