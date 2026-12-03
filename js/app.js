@@ -6,6 +6,23 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const page = document.body.dataset.page || "home";
   const codes = Object.keys(TEAMS);
+
+  /* Links are written without ".html" (clean URLs on GitHub Pages).
+     When the site is opened straight from your computer (file://), add it back. */
+  const LOCAL = location.protocol === "file:";
+  const toFile = (href) => {
+    if (!LOCAL || !href || /^(https?:|mailto:|#|javascript:)/.test(href)) return href;
+    const m = href.match(/^(\.\/)?([a-z]*)([?#].*)?$/i);
+    if (!m) return href;
+    return (m[2] || "index") + ".html" + (m[3] || "");
+  };
+  const go = (href) => { location.href = toFile(href); };
+  if (LOCAL) document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank") return;
+    const raw = a.getAttribute("href"), fixed = toFile(raw);
+    if (fixed !== raw) { e.preventDefault(); location.href = fixed; }
+  }, true);
   const weeks = [...new Set(GAMES.map((g) => g.week))].sort((a, b) => a - b);
 
   /* =========================================================
@@ -15,14 +32,14 @@
   const mark = (cls) => `<img class="${cls}" src="images/ropreps-logo.png" alt="${esc(LEAGUE.name)} logo">`;
 
   const NAV = [
-    ["index.html", "Home", "home"], ["teams.html", "Teams", "teams"], ["standings.html", "Standings", "standings"],
-    ["schedule.html", "Schedule", "schedule"], ["stats.html", "Stats", "stats"], ["awards.html", "Awards", "awards"], ["transactions.html", "Transactions", "transactions"]
+    ["./", "Home", "home"], ["teams", "Teams", "teams"], ["standings", "Standings", "standings"],
+    ["schedule", "Schedule", "schedule"], ["stats", "Stats", "stats"], ["awards", "Awards", "awards"], ["transactions", "Transactions", "transactions"]
   ];
   $("#site-header").outerHTML = `
     <header class="site-header">
       <div class="nav-bar">
         <div class="container header-inner">
-          <a href="index.html" class="brand">${mark("brand-mark")}
+          <a href="./" class="brand">${mark("brand-mark")}
             <span class="brand-text"><b>${esc(LEAGUE.name)}</b><small>College Football</small></span></a>
           <nav class="main-nav">
             ${NAV.map(([href, label, key]) => `<a href="${href}" class="${key === ({ team: "teams", game: "schedule" }[page] || page) ? "active" : ""}">${label}</a>`).join("")}
@@ -37,7 +54,7 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-top">
-          <a href="index.html" class="brand">${mark("brand-mark")}
+          <a href="./" class="brand">${mark("brand-mark")}
             <span class="brand-text"><b>${esc(LEAGUE.name)}</b><small>College Football</small></span></a>
           <div class="footer-logos">${codes.map((c) => `<img src="${TEAMS[c].logo}" alt="${esc(teamName(c))}" title="${esc(teamName(c))}" data-team="${c}">`).join("")}</div>
         </div>
@@ -269,7 +286,7 @@
       label: `${label || "Week " + g.week}${d ? " · " + esc(shortDate(d)) : ""}`,
       status: done ? "Final" : confGame ? "Conference" : "Non-conference", statusCls: done ? "final" : "",
       rows: [row(g.away, g.awayScore, aWin, hWin), row(g.home, g.homeScore, hWin, aWin)],
-      link: g.box ? `game.html?id=${encodeURIComponent(g.box)}` : ""
+      link: g.box ? `game?id=${encodeURIComponent(g.box)}` : ""
     });
   }
 
@@ -311,7 +328,7 @@
         <div class="team-grid">
           ${codes.filter((c) => TEAMS[c].conf === key).map((c) => {
             const t = TEAMS[c], r = REC[c];
-            return `<a class="team-tile" href="team.html?team=${c}" style="--p:${t.primary}">
+            return `<a class="team-tile" href="team?team=${c}" style="--p:${t.primary}">
               <img src="${t.logo}" alt="${esc(teamName(c))} logo">
               <span class="tt-name"><strong>${esc(t.school)}</strong><small>AD: ${esc(t.ad || "TBD")} · HC: ${esc(t.coach || "TBD")}</small></span>
               <span class="tt-rec"><b>${recStr(c)}</b><small>${r.cw}-${r.cl} conf</small></span>
@@ -740,8 +757,8 @@
   const markFor = (info, cls = "") => info.logo
     ? `<img class="${cls}" src="${info.logo}" alt="">`
     : `<span class="abbr-mark ${cls}" style="--p:${info.color}">${esc(info.abbr)}</span>`;
-  const teamLink = (code, inner, cls = "") => (TEAMS[code] ? `<a class="${cls}" href="team.html?team=${code}">${inner}</a>` : `<span class="${cls}">${inner}</span>`);
-  const gameLink = (id) => `game.html?id=${encodeURIComponent(id)}`;
+  const teamLink = (code, inner, cls = "") => (TEAMS[code] ? `<a class="${cls}" href="team?team=${code}">${inner}</a>` : `<span class="${cls}">${inner}</span>`);
+  const gameLink = (id) => `game?id=${encodeURIComponent(id)}`;
 
   function boxCard(b) {
     const A = sideInfo(b, "away"), H = sideInfo(b, "home");
@@ -797,7 +814,7 @@
     return `
       <section class="game-hero" style="--a:${A.color};--h:${H.color}">
         <div class="container">
-          <a class="back-link" href="schedule.html">Schedule</a>
+          <a class="back-link" href="schedule">Schedule</a>
           <p class="kicker">${b.week ? "Week " + b.week + " · " : ""}Final</p>
           <div class="bx-score">
             ${teamLink(A.code, `${markFor(A, "bx-logo")}<strong>${esc(A.name)}</strong><small>${esc(A.sub || "Away")}${A.code ? " · " + recStr(A.code) : ""}</small>`, `bx-side ${hw ? "lose" : ""}`)}
@@ -845,7 +862,7 @@
       }
       return `<div class="result-row ${played(g) ? "done" : ""}">
         <div class="rr-week"><b>Wk ${g.week}</b>${d ? `<small>${esc(shortDate(d))}</small>` : ""}</div>
-        <a class="rr-opp" href="team.html?team=${opp}"><span class="rr-ha">${home ? "vs" : "at"}</span><img src="${TEAMS[opp].logo}" alt="">
+        <a class="rr-opp" href="team?team=${opp}"><span class="rr-ha">${home ? "vs" : "at"}</span><img src="${TEAMS[opp].logo}" alt="">
           <span><strong>${esc(TEAMS[opp].school)}</strong><small>${recStr(opp)}</small></span></a>
         <div class="rr-res"><span>${res}</span>${g.box ? `<a class="rr-link" href="${gameLink(g.box)}">Box Score</a>` : ""}</div>
       </div>`;
@@ -885,7 +902,7 @@
         <div class="container th-grid">
           <img class="th-logo" src="${t.logo}" alt="${esc(teamName(code))} logo">
           <div class="th-copy">
-            <a class="back-link" href="teams.html">All Teams</a>
+            <a class="back-link" href="teams">All Teams</a>
             <p class="kicker">${esc(CONFERENCES[t.conf])} · ${esc(LEAGUE.season)}</p>
             <h1>${esc(t.school)}</h1>
             <p class="th-mascot">${esc(t.mascot)}</p>
@@ -929,10 +946,10 @@
     const root = $("#page-root");
     if (page === "team") {
       const code = String(params.get("team") || "").toUpperCase();
-      root.innerHTML = TEAMS[code] ? teamPage(code) : notFound("Team not found", "teams.html", "See all teams");
+      root.innerHTML = TEAMS[code] ? teamPage(code) : notFound("Team not found", "teams", "See all teams");
     } else {
       const b = boxById[params.get("id")];
-      root.innerHTML = b ? gamePage(b) : notFound("Game report not found", "schedule.html", "Back to schedule");
+      root.innerHTML = b ? gamePage(b) : notFound("Game report not found", "schedule", "Back to schedule");
     }
   }
   function notFound(title, href, label) {
@@ -944,9 +961,9 @@
   document.addEventListener("click", (e) => {
     if (e.target.closest("a[href]")) return;
     const bx = e.target.closest("[data-box]");
-    if (bx) { location.href = gameLink(bx.dataset.box); return; }
+    if (bx) { go(gameLink(bx.dataset.box)); return; }
     const el = e.target.closest("[data-team]");
-    if (el && TEAMS[el.dataset.team]) location.href = `team.html?team=${el.dataset.team}`;
+    if (el && TEAMS[el.dataset.team]) go(`team?team=${el.dataset.team}`);
   });
 
   /* Mobile nav */
