@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoPreps College Football League</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- League header -->
+    <section class="page-hero home-head">
+      <div class="container hh">
+        <img class="hh-logo" src="images/ropreps-logo.png" alt="RoPreps logo">
+        <div>
+          <p class="kicker"><span data-league="season">Season 41</span> · Roblox College Football</p>
+          <h1 data-league="fullName">RoPreps College Football League</h1>
+          <p class="hero-tag" data-league="tagline"></p>
+        </div>
+        <div class="hh-links">
+          <a href="schedule.html" class="btn btn-primary">Schedule</a>
+          <a href="#" class="btn btn-ghost" data-link="discord">Discord</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col">
+        <div>
+          <div class="sec-head">
+            <h2 class="sec-title">Week <span id="cw-num">1</span> Games</h2>
+            <a href="schedule.html" class="sec-link">Full schedule</a>
+          </div>
+          <div id="this-week" class="matchups grid"></div>
+
+          <div class="sec-head tl-gap">
+            <h2 class="sec-title">League News</h2>
+          </div>
+          <div id="news" class="news-list"></div>
+        </div>
+        <aside>
+          <div class="sec-head">
+            <h2 class="sec-title">Standings</h2>
+            <a href="standings.html" class="sec-link">Full standings</a>
+          </div>
+          <div id="home-standings" class="home-standings"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Join -->
+    <section id="join" class="cta">
+      <div class="container cta-inner">
+        <div>
+          <h2>Ready to suit up?</h2>
+          <p>Players, coaches, refs and media are all welcome. Join the Discord to sign with a team and get the game schedule.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="#" class="btn btn-dark" data-link="discord">Join the Discord</a>
+          <a href="#" class="btn btn-outline-dark" data-link="robloxGame">Play on Roblox</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

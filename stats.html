@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stats · RoPreps College Football League</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="stats">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="hero-bg"></div>
+      <div class="container">
+        <p class="kicker"><span data-league="season">Season 1</span>&nbsp;·&nbsp;By the Numbers</p>
+        <h1>League Stats</h1>
+        <p class="hero-tag">Full player stats and team rankings.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div><p class="kicker">Individual</p><h2 class="sec-title">Player Stats</h2></div>
+          <p class="sec-note">Click a column header to sort.</p>
+        </div>
+        <div class="stat-controls">
+          <div id="stat-tabs" class="week-tabs"></div>
+          <select id="team-filter" aria-label="Filter by team"></select>
+        </div>
+        <div class="table-wrap"><table id="stat-table" class="stat-table"></table></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="sec-head">
+          <div><p class="kicker">Team</p><h2 class="sec-title">Team Stats</h2></div>
+          <p class="sec-note">Ranked by points per game.</p>
+        </div>
+        <div class="table-wrap"><table id="team-stats" class="stat-table"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
