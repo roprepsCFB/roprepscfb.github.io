@@ -877,7 +877,7 @@
     const rank = sortedConf(t.conf).indexOf(code) + 1;
     const ord = ["th", "st", "nd", "rd"][rank] || "th";
     document.title = `${teamName(code)} · ${LEAGUE.fullName}`;
-    const games = GAMES.filter((g) => g.home === code || g.away === code).sort((a, b) => a.week - b.week);
+    const games = GAMES.filter((g) => (g.home === code || g.away === code) && (SCHEDULE_OUT || played(g))).sort((a, b) => a.week - b.week);
 
     const results = games.map((g) => {
       const home = g.home === code, opp = home ? g.away : g.home, d = gameDate(g);
@@ -957,7 +957,7 @@
             ${playerTable}
           </div>
           <aside class="tl-side">
-            <div class="side-card"><h3>Schedule &amp; Results</h3>${SCHEDULE_OUT ? `<div class="results-list">${results}</div>` : `<p class="side-empty">Coming soon</p>`}</div>
+            <div class="side-card"><h3>Schedule &amp; Results</h3>${results ? `<div class="results-list">${results}</div>` : ""}${SCHEDULE_OUT ? "" : `<p class="side-empty">${results ? "Full schedule coming soon" : "Coming soon"}</p>`}</div>
             <div class="side-card"><h3>Team Stats</h3><dl class="ts-list">${statRows.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
             <div class="side-card"><h3>Team Leaders</h3><div class="tl-leaders">
               ${leaderOf("passYds", "Passing Yds")}${leaderOf("rushYds", "Rushing Yds")}${leaderOf("recYds", "Receiving Yds")}
