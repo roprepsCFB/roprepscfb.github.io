@@ -14,7 +14,7 @@ const LEAGUE = {
   season: "Season 41",
   tagline: "Eight programs. Two conferences. One championship.",
   discord: "https://discord.gg/2jkZd3UTd", // Discord invite link
-  robloxGame: "#",       // paste your Roblox game link here
+  robloxGame: "https://www.roblox.com/games/78511987983083/Official-CFB-Hub",
   currentWeek: 1
 };
 
