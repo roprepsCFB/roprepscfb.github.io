@@ -153,9 +153,21 @@
     box.home.code = matchTeam(box.home.name);
 
     // Work out which abbreviation (e.g. "MIA", "LAR") belongs to which side
+    // Tags are usually all caps ("SAN"), but the game sometimes writes them like "Boi" —
+    // accept those when they clearly fit one of the two team names.
+    const tagOk = (t) => /^[A-Z0-9]{2,5}$/.test(t) ||
+      (/^[A-Za-z0-9]{2,5}$/.test(t) && (matchTeam(t) || abbrFits(t, box.away.name) >= 3 || abbrFits(t, box.home.name) >= 3));
     const count = {};
-    pending.forEach((p) => { if (/^[A-Z0-9]{2,5}$/.test(p.tag)) count[p.tag] = (count[p.tag] || 0) + 1; });
+    pending.forEach((p) => { if (tagOk(p.tag)) count[p.tag] = (count[p.tag] || 0) + 1; });
     const abbrs = Object.keys(count).filter((a) => count[a] >= 2);
+    // Fix lines where the game dropped the space after the tag ("Boicoaserh" → "Boi" + "coaserh"),
+    // but only when that player also shows up elsewhere with the tag.
+    pending.forEach((p) => {
+      if (abbrs.includes(p.tag)) return;
+      const a = abbrs.find((x) => p.who.startsWith(x) && p.who.length > x.length + 1);
+      const rest = a && p.who.slice(a.length);
+      if (a && pending.some((q) => q.tag === a && q.rest === rest)) { p.tag = a; p.rest = rest; }
+    });
     const sideOf = {};
     abbrs.forEach((a) => {
       const code = matchTeam(a);
@@ -211,11 +223,10 @@
     const map = new Map();
     const add = (p, k, v) => { p[k] = MAX_KEYS.has(k) ? Math.max(p[k] ?? -Infinity, v) : (p[k] || 0) + v; };
     const get = (name, team) => {
-      const key = String(name).trim().toLowerCase();
-      if (!map.has(key)) map.set(key, { name: String(name).trim(), team: null, pos: "", games: new Set(), gp: 0 });
-      const p = map.get(key);
-      if (team) p.team = team;
-      return p;
+      // One line per player per team (the game sometimes lists the same name on both sides)
+      const key = String(name).trim().toLowerCase() + "|" + (team || "");
+      if (!map.has(key)) map.set(key, { name: String(name).trim(), team: team || null, pos: "", games: new Set(), gp: 0 });
+      return map.get(key);
     };
     BOXES.forEach((b) => b.rows.forEach((r) => {
       const p = get(r.name, r.team);
