@@ -23,6 +23,9 @@
     const raw = a.getAttribute("href"), fixed = toFile(raw);
     if (fixed !== raw) { e.preventDefault(); location.href = fixed; }
   }, true);
+  const SCHEDULE_OUT = LEAGUE.scheduleReleased !== false;
+  const comingSoon = (msg = "The schedule will be posted here once it's released.") =>
+    `<div class="coming-soon"><strong>Coming soon</strong><span>${msg}</span></div>`;
   const weeks = [...new Set(GAMES.map((g) => g.week))].sort((a, b) => a - b);
 
   /* =========================================================
@@ -310,7 +313,11 @@
 
     $("#cw-num").textContent = LEAGUE.currentWeek;
     const cw = GAMES.filter((g) => g.week === LEAGUE.currentWeek);
-    $("#this-week").innerHTML = cw.length ? cw.map((g) => gameCard(g)).join("") : `<p class="empty">No games this week.</p>`;
+    if (!SCHEDULE_OUT) {
+      $("#cw-num").closest("h2").textContent = "Schedule";
+      $("#this-week").classList.remove("grid");
+      $("#this-week").innerHTML = comingSoon();
+    } else $("#this-week").innerHTML = cw.length ? cw.map((g) => gameCard(g)).join("") : `<p class="empty">No games this week.</p>`;
 
     $("#news").innerHTML = NEWS.map((item) => {
       const d = new Date(item.date);
@@ -359,7 +366,11 @@
       </div>`).join("");
 
   }
-  if ($("#week-tabs")) {
+  if ($("#week-tabs") && !SCHEDULE_OUT) {
+    $("#week-tabs").remove();
+    $("#week-games").classList.remove("grid");
+    $("#week-games").innerHTML = comingSoon();
+  } else if ($("#week-tabs")) {
     const tabs = weeks.map((w) => ({ id: String(w), label: "Week " + w })).concat({ id: "champ", label: "Championship" });
     $("#week-tabs").innerHTML = tabs.map((t) => `<button data-week="${t.id}">${t.label}</button>`).join("");
 
@@ -930,7 +941,7 @@
             ${playerTable}
           </div>
           <aside class="tl-side">
-            <div class="side-card"><h3>Schedule &amp; Results</h3><div class="results-list">${results}</div></div>
+            <div class="side-card"><h3>Schedule &amp; Results</h3>${SCHEDULE_OUT ? `<div class="results-list">${results}</div>` : `<p class="side-empty">Coming soon</p>`}</div>
             <div class="side-card"><h3>Team Stats</h3><dl class="ts-list">${statRows.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
             <div class="side-card"><h3>Team Leaders</h3><div class="tl-leaders">
               ${leaderOf("passYds", "Passing Yds")}${leaderOf("rushYds", "Rushing Yds")}${leaderOf("recYds", "Receiving Yds")}

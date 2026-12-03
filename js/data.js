@@ -15,7 +15,8 @@ const LEAGUE = {
   tagline: "Eight programs. Two conferences. One championship.",
   discord: "https://discord.gg/2jkZd3UTd", // Discord invite link
   robloxGame: "https://www.roblox.com/games/78511987983083/Official-CFB-Hub",
-  currentWeek: 1
+  currentWeek: 1,
+  scheduleReleased: false // set to true to show the games below; false shows "Coming soon" everywhere
 };
 
 const CONFERENCES = {

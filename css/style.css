@@ -509,3 +509,7 @@ a.bx-side:hover strong { color: var(--accent); }
 }
 .tab-menu-sep { padding: 8px 14px 4px; margin-top: 4px; border-top: 1px solid var(--line-2); font-size: .64rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .th-coach { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+
+.coming-soon { display: flex; flex-direction: column; gap: 2px; padding: 22px; text-align: center; background: var(--surface); border: 1px solid var(--line); }
+.coming-soon strong { font-size: 1rem; font-weight: 700; }
+.coming-soon span { font-size: .88rem; color: var(--muted); }
