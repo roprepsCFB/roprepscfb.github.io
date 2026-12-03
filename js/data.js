@@ -118,7 +118,7 @@ const GAMES = [
 
 /* League news shown on the home page (newest first). */
 const NEWS = [
-  { date: "Dec 2, 2026", title: `${LEAGUE.season} schedule released`, body: "All eight programs will play a seven-week round-robin, followed by the conference championship game." },
+  { date: "Dec 2, 2026", title: "Commitment Day", body: "Players announce which program they're committing to for the season. Join the Discord to follow along." },
   { date: "Dec 1, 2026", title: "Coaching positions open", body: "Head coach and coordinator spots are open for every team. Join the Discord to apply." }
 ];
 
