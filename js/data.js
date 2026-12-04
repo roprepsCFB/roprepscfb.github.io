@@ -16,7 +16,8 @@ const LEAGUE = {
   discord: "https://discord.gg/2jkZd3UTd", // Discord invite link
   robloxGame: "https://www.roblox.com/games/78511987983083/Official-CFB-Hub",
   currentWeek: 1,
-  scheduleReleased: false // set to true to show the games below; false shows "Coming soon" everywhere
+  regularSeasonWeeks: 7,   // championship matchup is decided after this many weeks
+  scheduleReleased: true   // false hides every schedule and shows "Coming soon"
 };
 
 const CONFERENCES = {
@@ -214,45 +215,15 @@ const TEAMS = {
   }
 };
 
-/* Regular season — every team plays every other team once (7 weeks).
-   Optional: add a date to any game, e.g. { week: 1, date: "2026-12-05", away: "SDSU", home: "ORST", ... }
-   Example of a finished game: { week: 1, away: "SDSU", home: "ORST", awayScore: 21, homeScore: 28 } */
+/* Schedule — add each week as it's announced in Discord.
+   away @ home. Optional: date: "2026-12-05", gotw: true (Game of the Week).
+   Final score: fill in awayScore / homeScore (or just add the box score below and it fills in automatically). */
 const GAMES = [
   // Week 1
-  { week: 1, away: "SDSU", home: "ORST", awayScore: null, homeScore: null },
-  { week: 1, away: "MIA",  home: "WSU",  awayScore: null, homeScore: null },
-  { week: 1, away: "CLEM", home: "BSU",  awayScore: null, homeScore: null },
-  { week: 1, away: "VT",   home: "LOU",  awayScore: null, homeScore: null },
-  // Week 2
-  { week: 2, away: "ORST", home: "MIA",  awayScore: null, homeScore: null },
-  { week: 2, away: "CLEM", home: "SDSU", awayScore: null, homeScore: null },
-  { week: 2, away: "WSU",  home: "VT",   awayScore: null, homeScore: null },
-  { week: 2, away: "LOU",  home: "BSU",  awayScore: null, homeScore: null },
-  // Week 3
-  { week: 3, away: "CLEM", home: "ORST", awayScore: null, homeScore: null },
-  { week: 3, away: "VT",   home: "MIA",  awayScore: null, homeScore: null },
-  { week: 3, away: "SDSU", home: "LOU",  awayScore: null, homeScore: null },
-  { week: 3, away: "BSU",  home: "WSU",  awayScore: null, homeScore: null },
-  // Week 4
-  { week: 4, away: "ORST", home: "VT",   awayScore: null, homeScore: null },
-  { week: 4, away: "LOU",  home: "CLEM", awayScore: null, homeScore: null },
-  { week: 4, away: "BSU",  home: "MIA",  awayScore: null, homeScore: null },
-  { week: 4, away: "WSU",  home: "SDSU", awayScore: null, homeScore: null },
-  // Week 5
-  { week: 5, away: "LOU",  home: "ORST", awayScore: null, homeScore: null },
-  { week: 5, away: "BSU",  home: "VT",   awayScore: null, homeScore: null },
-  { week: 5, away: "WSU",  home: "CLEM", awayScore: null, homeScore: null },
-  { week: 5, away: "SDSU", home: "MIA",  awayScore: null, homeScore: null },
-  // Week 6
-  { week: 6, away: "ORST", home: "BSU",  awayScore: null, homeScore: null },
-  { week: 6, away: "WSU",  home: "LOU",  awayScore: null, homeScore: null },
-  { week: 6, away: "VT",   home: "SDSU", awayScore: null, homeScore: null },
-  { week: 6, away: "MIA",  home: "CLEM", awayScore: null, homeScore: null },
-  // Week 7
-  { week: 7, away: "WSU",  home: "ORST", awayScore: null, homeScore: null },
-  { week: 7, away: "SDSU", home: "BSU",  awayScore: null, homeScore: null },
-  { week: 7, away: "MIA",  home: "LOU",  awayScore: null, homeScore: null },
-  { week: 7, away: "CLEM", home: "VT",   awayScore: null, homeScore: null }
+  { week: 1, away: "ORST", home: "LOU",  awayScore: null, homeScore: null, gotw: true },
+  { week: 1, away: "BSU",  home: "MIA",  awayScore: null, homeScore: null },
+  { week: 1, away: "VT",   home: "CLEM", awayScore: null, homeScore: null },
+  { week: 1, away: "SDSU", home: "WSU",  awayScore: null, homeScore: null }
 ];
 
 /* League news shown on the home page (newest first). */

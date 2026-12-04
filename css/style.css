@@ -513,3 +513,4 @@ a.bx-side:hover strong { color: var(--accent); }
 .coming-soon { display: flex; flex-direction: column; gap: 2px; padding: 22px; text-align: center; background: var(--surface); border: 1px solid var(--line); }
 .coming-soon strong { font-size: 1rem; font-weight: 700; }
 .coming-soon span { font-size: .88rem; color: var(--muted); }
+.game-head .gotw { color: var(--accent); font-weight: 700; }

@@ -302,7 +302,7 @@
     const confGame = TEAMS[g.home].conf === TEAMS[g.away].conf;
     const d = gameDate(g);
     return scoreBox({
-      label: `${label || "Week " + g.week}${d ? " · " + esc(shortDate(d)) : ""}`,
+      label: `${label || "Week " + g.week}${!label && g.gotw ? ' · <b class="gotw">Game of the Week</b>' : ""}${d ? " · " + esc(shortDate(d)) : ""}`,
       status: done ? "Final" : confGame ? "Conference" : "Non-conference", statusCls: done ? "final" : "",
       rows: [row(g.away, g.awayScore, aWin, hWin), row(g.home, g.homeScore, hWin, aWin)],
       link: g.box ? `game?id=${encodeURIComponent(g.box)}` : ""
@@ -394,9 +394,10 @@
       const keys = Object.keys(CONFERENCES);
       const a = sortedConf(keys[0])[0], b = sortedConf(keys[1])[0];
       const title = `${esc(LEAGUE.name)} Championship`;
-      if (!GAMES.every(played)) {
+      const seasonWeeks = LEAGUE.regularSeasonWeeks || weeks[weeks.length - 1];
+      if (!GAMES.length || weeks[weeks.length - 1] < seasonWeeks || !GAMES.every(played)) {
         const slot = (code, conf) => ({ code, logo: TEAMS[code].logo, name: `${conf} Champion`, sub: `Current leader: ${TEAMS[code].school}`, faded: true });
-        return scoreBox({ label: title, status: `After Week ${weeks[weeks.length - 1]}`,
+        return scoreBox({ label: title, status: `After Week ${seasonWeeks}`,
           rows: [slot(a, CONFERENCES[keys[0]].replace(" Conference", "")), slot(b, CONFERENCES[keys[1]].replace(" Conference", ""))] });
       }
       const g = (typeof CHAMPIONSHIP !== "undefined" && CHAMPIONSHIP) || { away: b, home: a, awayScore: null, homeScore: null };
