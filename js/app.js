@@ -917,9 +917,11 @@
           <td>${n(p, "rushTD") + n(p, "recTD") + n(p, "defTD")}</td><td>${n(p, "tackles")}</td><td>${n(p, "sacks")}</td><td>${n(p, "defInt")}</td><td>${n(p, "pancakes")}</td></tr>`).join("")}</tbody>
       </table></div>` : `<div class="panel-empty">Player stats will appear once this team's box scores are added.</div>`;
 
-    const roster = t.roster && t.roster.length
-      ? `<div class="table-wrap"><table class="roster-table"><thead><tr><th>No.</th><th class="left">Player</th><th>Pos</th></tr></thead>
-          <tbody>${t.roster.map((p) => `<tr><td class="num">${esc(p.number ?? "")}</td><td class="left"><strong>${esc(p.name)}</strong></td><td>${esc(p.position ?? "")}</td></tr>`).join("")}</tbody></table></div>`
+    const list = (t.roster || []).filter((p) => p && p.name);
+    const hasNum = list.some((p) => p.number != null && p.number !== ""), hasPos = list.some((p) => p.position);
+    const roster = list.length
+      ? `<div class="table-wrap"><table class="roster-table"><thead><tr>${hasNum ? "<th>No.</th>" : ""}<th class="left">Player</th>${hasPos ? "<th>Pos</th>" : ""}</tr></thead>
+          <tbody>${list.map((p) => `<tr>${hasNum ? `<td class="num">${esc(p.number ?? "")}</td>` : ""}<td class="left"><strong>${esc(p.name)}</strong></td>${hasPos ? `<td>${esc(p.position || "")}</td>` : ""}</tr>`).join("")}</tbody></table></div>`
       : `<div class="panel-empty">Roster coming soon. Join the Discord to sign with the ${esc(t.mascot)}.</div>`;
     const moves = txList.filter((x) => txTeams(x).includes(code)).slice(0, 6);
 

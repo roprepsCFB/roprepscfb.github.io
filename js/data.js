@@ -29,49 +29,188 @@ const TEAMS = {
     school: "Oregon State", mascot: "Beavers", conf: "west",
     logo: "images/logos/oregon-state.png",
     primary: "#DC4405", secondary: "#111111",
-    ad: "Im$0GTB", coach: "Coach Workhouse", roster: []
+    ad: "Im$0GTB", coach: "Coach Workhouse", roster: [
+      { name: "$g" },
+      { name: "4$L" },
+      { name: "Bunna$tacks" },
+      { name: "Coach Workhouse" },
+      { name: "Dime" },
+      { name: "Dxshawn" },
+      { name: "GTB" },
+      { name: "Ilurkinnn" },
+      { name: "Im$0GTB" },
+      { name: "luhquez" },
+      { name: "LA CAPONEE" },
+      { name: "PJMarz" },
+      { name: "Travis" },
+      { name: "bray" },
+      { name: "caydenphadke" },
+      { name: "CLONE" },
+      { name: "dj" },
+      { name: "football_boy03251" },
+      { name: "foreverwithchris" },
+      { name: "sfg r&r" },
+      { name: "tez" },
+      { name: "usernamebroke" }
+    ]
   },
   SDSU: {
     school: "San Diego State", mascot: "Aztecs", conf: "west",
     logo: "images/logos/san-diego-state.png",
     primary: "#A6192E", secondary: "#111111",
-    ad: "imdrenchedwitslizzy", coach: "TBD", roster: []
+    ad: "imdrenchedwitslizzy", coach: "TBD", roster: [
+      { name: "$lizzster" },
+      { name: "Big O" },
+      { name: "Bug2valid" },
+      { name: "Masonwasonhere" },
+      { name: "Milly OVO" },
+      { name: "SlizzydaDon" },
+      { name: "VAK" },
+      { name: "apolllooooooo" },
+      { name: "cwmt" },
+      { name: "di_m6" },
+      { name: "imdrenchedwitslizzy" },
+      { name: "k" },
+      { name: "kobester" },
+      { name: "off this bitch" },
+      { name: "rainz" },
+      { name: "skull faletutulu" },
+      { name: "veplex" },
+      { name: "ya digg" }
+    ]
   },
   WSU: {
     school: "Washington State", mascot: "Cougars", conf: "west",
     logo: "images/logos/washington-state.png",
     primary: "#981E32", secondary: "#5E6A71",
-    ad: "t11", coach: "light (@pxerzc)", roster: []
+    ad: "t11", coach: "light (@pxerzc)", roster: [
+      { name: "12" },
+      { name: "1306" },
+      { name: "39a" },
+      { name: "Bandowun" },
+      { name: "Classic" },
+      { name: "Cornerfade" },
+      { name: "Death To Ropreps" },
+      { name: "K" },
+      { name: "mysticaldreamst" },
+      { name: "fvljn" },
+      { name: "iyys" },
+      { name: "khymoneythewroty" },
+      { name: "littleevilpoop" },
+      { name: "love" },
+      { name: "purpp" },
+      { name: "trey" },
+      { name: "u suck" },
+      { name: "wafflestaxks" },
+      { name: "youwontscare" },
+      { name: "Cornerfade REY" }
+    ]
   },
   BSU: {
     school: "Boise State", mascot: "Broncos", conf: "west",
     logo: "images/logos/boise-state.png",
     primary: "#0033A0", secondary: "#D64309",
-    ad: "irunit", coach: "Milly$taxks", roster: []
+    ad: "irunit", coach: "Milly$taxks", roster: [
+      { name: "Blitzznemoffsale2" },
+      { name: "irunit" }
+    ]
   },
   LOU: {
     school: "Louisville", mascot: "Cardinals", conf: "east",
     logo: "images/logos/louisville.png",
     primary: "#C8102E", secondary: "#111111",
-    ad: "fastmoney", coach: "TBD", roster: []
+    ad: "fastmoney", coach: "TBD", roster: [
+      { name: "KAYLOR" },
+      { name: "bangingonblocks" },
+      { name: "Bigmac faletutulu" },
+      { name: "Dingo" },
+      { name: "HERB" },
+      { name: "Hellraiserr6" },
+      { name: "kayler" },
+      { name: "Milly$taxks" },
+      { name: "myles faletutulu" },
+      { name: "Pharaoh" },
+      { name: "Sevenless" },
+      { name: "Syrup" },
+      { name: "Themanwiththeplan" },
+      { name: "Tree" },
+      { name: "VirusStaxks" },
+      { name: "Wally West" },
+      { name: "babystepdown" },
+      { name: "brypai" },
+      { name: "coaserh" },
+      { name: "fastmoney" },
+      { name: "josh" },
+      { name: "ktoooo" },
+      { name: "marcyn" }
+    ]
   },
   VT: {
     school: "Virginia Tech", mascot: "Hokies", conf: "east",
     logo: "images/logos/virginia-tech.png",
     primary: "#861F41", secondary: "#E5751F",
-    ad: "nez (@MiharasUser)", coach: "TBD", roster: []
+    ad: "nez (@MiharasUser)", coach: "TBD", roster: [
+      { name: "#FREESLIME" },
+      { name: "#ROBBED" },
+      { name: "3va8dkq1zafjmxtn" },
+      { name: "SPM" },
+      { name: "Con$lime" },
+      { name: "Hollywood saber" },
+      { name: "maristaxks" },
+      { name: "ROPREPS K" },
+      { name: "Speedy" },
+      { name: "Tru Dizz" },
+      { name: "b" },
+      { name: "jfk" },
+      { name: "king" },
+      { name: "nez" }
+    ]
   },
   CLEM: {
     school: "Clemson", mascot: "Tigers", conf: "east",
     logo: "images/logos/clemson.png",
     primary: "#F56600", secondary: "#522D80",
-    ad: "brypai", coach: "TBD", roster: []
+    ad: "brypai", coach: "TBD", roster: [
+      { name: "burntbackwoodz" },
+      { name: "Anthony Whites" },
+      { name: "Bigking" },
+      { name: "Fully300blackoutt" },
+      { name: "FULLYARP" },
+      { name: "G spam" },
+      { name: "in kentrell" },
+      { name: "Jmiah" },
+      { name: "Kisen" },
+      { name: "LilMJ" },
+      { name: "Lostuzi" },
+      { name: "Necco" },
+      { name: "PRADA" },
+      { name: "TTK_bry" },
+      { name: "Tank" },
+      { name: "Tokyo1Blood" },
+      { name: "Vex" },
+      { name: "Zach" },
+      { name: "damn eq" },
+      { name: "inletusacre" },
+      { name: "my name is" },
+      { name: "pjz" },
+      { name: "Rdda" }
+    ]
   },
   MIA: {
     school: "Miami", mascot: "Hurricanes", conf: "east",
     logo: "images/logos/miami.png",
     primary: "#F47321", secondary: "#005030",
-    ad: "Cantguardre", coach: "king", roster: []
+    ad: "Cantguardre", coach: "king", roster: [
+      { name: "952raaq" },
+      { name: "CJ" },
+      { name: "Cantguardre" },
+      { name: "EbonyViolates" },
+      { name: "FreeMind" },
+      { name: "NovaStacks" },
+      { name: "bronny" },
+      { name: "crit" },
+      { name: "tdkey" }
+    ]
   }
 };
 
@@ -246,64 +385,7 @@ SDSU player1 - 4/9, 71 yds, 0 TD, 1 INT
      date: "2026-12-05", referee: "RefName", mvp: "PlayerName"
    ========================================================= */
 const BOX_SCORES = [
-  // Test game
-  { text: String.raw`FINAL: Boise State Broncos 8 @ San Diego State Aztecs 7
-San Diego State Aztecs  win 8-7
-Passing
-SAN trendmaker shine - 4/9, 71 yds, 0 TD, 1 INT
-Boi keston - 4/9, 62 yds, 0 TD, 3 INT
-Rushing
-Boi coaserh - 1 car, 52 yds, 1 TD, long 52
-Boi 警察票投 - 1 car, 47 yds, 0 TD, long 47
-Boi watchstaxks - 2 car, 34 yds, 1 TD, long 20
-SAN MillyStaxks - 8 car, 31 yds, 1 TD, long 20
-Boi keston - 3 car, 20 yds, 0 TD, long 11
-SAN wvt1 - 1 car, -1 yds, 0 TD, long 0
-Receiving
-SAN rdda - 1 rec, 43 yds, 0 TD, long 43
-Boicoaserh - 1 rec, 24 yds, 0 TD, long 24
-Boi FBG - 1 rec, 24 yds, 0 TD, long 24
-SAN watchstaxks - 2 rec, 16 yds, 0 TD, long 9
-Boi CickButtowski - 2 rec, 14 yds, 0 TD, long 14
-SAN nez - 1 rec, 12 yds, 0 TD, long 12
-Defense
-SAN trendmaker shine - 4 tkl
-SAN moody - 3 tkl
-Boi coaserh - 2 tkl, 1 int, 1 pbu
-Boi ブレイ - 2 tkl
-SAN rdda - 2 tkl
-SAN imsoslimeeee - 2 tkl, 1 sack
-Boi MyAdressPubl1c - 2 tkl
-Boi 警察票投 - 1 tkl
-Boi djj - 1 tkl
-SAN watchstaxks - 1 tkl, 1 int
-SAN nez - 1 tkl, 2 int
-SAN VirusStaxks - 1 tkl
-SAN Josh - 1 tkl
-SAN Jase - 1 tkl
-Boi rixk faletutulu - 1 tkl
-Boi tezmarieroyal - 1 tkl
-SAN rackupcredit - 1 tkl
-Kicking
-Boi keston - FG 0/0, XP 0/0, 1 punts
-Boi MillyStaxks - FG 0/0, XP 0/0, 1 punts
-Offensive Line
-Boi wisojuxs - 9 pancakes, 59 blocks, 0 sacks allowed
-Boi FBG - 2 pancakes, 9 blocks, 0 sacks allowed
-Boi CickButtowski - 0 pancakes, 6 blocks, 0 sacks allowed
-SAN damn mikey - 0 pancakes, 6 blocks, 0 sacks allowed
-Boi djj - 0 pancakes, 69 blocks, 0 sacks allowed
-Boi 警察票投 - 0 pancakes, 9 blocks, 0 sacks allowed
-Boi ブレイ - 0 pancakes, 19 blocks, 0 sacks allowed
-SAN insertcheessybread - 0 pancakes, 3 blocks, 0 sacks allowed
-SAN nez - 0 pancakes, 2 blocks, 0 sacks allowed
-SAN watchstaxks - 0 pancakes, 8 blocks, 0 sacks allowed
-SAN rackupcredit - 0 pancakes, 34 blocks, 0 sacks allowed
-SAN MASS - 0 pancakes, 124 blocks, 0 sacks allowed
-- Tree - 0 pancakes, 118 blocks, 0 sacks allowed
-SAN VirusStaxks - 0 pancakes, 2 blocks, 0 sacks allowed
-Boi MillyStaxks - 0 pancakes, 1 blocks, 0 sacks allowed
-SAN Jos - 0 pancakes, 6 blocks, 0 sacks allowed` }
+
 ];
 
 /* The abbreviations the game uses for each team (e.g. "MIA" in "MIA player - 4 tkl").
